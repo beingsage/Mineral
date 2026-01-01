@@ -1,7 +1,15 @@
 import { NextResponse } from "next/server"
 import { IngestionService } from "@/lib/services/ingestion"
 
-const ingestionService = new IngestionService()
+// Lazy initialization to avoid MongoDB connection during build
+let ingestionService: IngestionService | null = null
+
+function getIngestionService(): IngestionService {
+  if (!ingestionService) {
+    ingestionService = new IngestionService()
+  }
+  return ingestionService
+}
 
 export async function POST(request: Request) {
   try {
@@ -15,13 +23,13 @@ export async function POST(request: Request) {
 
     switch (source) {
       case "dgcis":
-        result = await ingestionService.ingestDGCISData(records, batchId || `dgcis-${Date.now()}`)
+        result = await getIngestionService().ingestDGCISData(records, batchId || `dgcis-${Date.now()}`)
         break
       case "ibm":
-        result = await ingestionService.ingestIBMData(records, batchId || `ibm-${Date.now()}`)
+        result = await getIngestionService().ingestIBMData(records, batchId || `ibm-${Date.now()}`)
         break
       case "tradestat":
-        result = await ingestionService.ingestTradeStat(records, batchId || `tradestat-${Date.now()}`)
+        result = await getIngestionService().ingestTradeStat(records, batchId || `tradestat-${Date.now()}`)
         break
       default:
         return NextResponse.json({ error: "Invalid source" }, { status: 400 })
@@ -40,7 +48,7 @@ export async function GET(request: Request) {
     const startDate = searchParams.get("startDate")
     const endDate = searchParams.get("endDate")
 
-    const stats = await ingestionService.getIngestionStats(
+    const stats = await getIngestionService().getIngestionStats(
       startDate ? new Date(startDate) : undefined,
       endDate ? new Date(endDate) : undefined,
     )

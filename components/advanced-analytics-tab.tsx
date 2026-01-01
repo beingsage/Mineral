@@ -176,15 +176,15 @@ export function AdvancedAnalyticsTab({ mineralId, mineralName }: AdvancedAnalyti
                   <div className="space-y-2 rounded-lg border p-4">
                     <div className="flex justify-between">
                       <span className="font-medium">Current Regime:</span>
-                      <Badge>{regimeData.current_regime.regime_type}</Badge>
+                      <Badge>{regimeData.current_regime?.regime_type ?? "Unknown"}</Badge>
                     </div>
                     <div className="flex justify-between">
                       <span className="text-sm">Volatility:</span>
-                      <span className="text-sm font-medium">{regimeData.current_regime.volatility.toFixed(3)}</span>
+                      <span className="text-sm font-medium">{regimeData.current_regime?.volatility?.toFixed(3) ?? "N/A"}</span>
                     </div>
                     <div className="flex justify-between">
                       <span className="text-sm">Regime Shifts Detected:</span>
-                      <span className="text-sm font-medium">{regimeData.regime_shifts.length}</span>
+                      <span className="text-sm font-medium">{regimeData.regime_shifts?.length ?? 0}</span>
                     </div>
                   </div>
                 )}
@@ -209,21 +209,21 @@ export function AdvancedAnalyticsTab({ mineralId, mineralName }: AdvancedAnalyti
                     <div className="flex justify-between">
                       <span className="font-medium">Overall Score:</span>
                       <Badge variant={criticalityScore.overall_score > 70 ? "destructive" : "default"}>
-                        {criticalityScore.overall_score.toFixed(1)}
+                        {criticalityScore.overall_score?.toFixed(1) ?? "N/A"}
                       </Badge>
                     </div>
                     <div className="space-y-1 text-sm">
                       <div className="flex justify-between">
                         <span>Economic Impact:</span>
-                        <span>{criticalityScore.economic_impact.toFixed(1)}</span>
+                        <span>{criticalityScore.economic_impact?.toFixed(1) ?? "N/A"}</span>
                       </div>
                       <div className="flex justify-between">
                         <span>Supply Risk:</span>
-                        <span>{criticalityScore.supply_risk.toFixed(1)}</span>
+                        <span>{criticalityScore.supply_risk?.toFixed(1) ?? "N/A"}</span>
                       </div>
                       <div className="flex justify-between">
                         <span>Strategic Value:</span>
-                        <span>{criticalityScore.strategic_value.toFixed(1)}</span>
+                        <span>{criticalityScore.strategic_value?.toFixed(1) ?? "N/A"}</span>
                       </div>
                     </div>
                   </div>

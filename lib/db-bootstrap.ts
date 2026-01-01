@@ -37,6 +37,25 @@ export class DatabaseBootstrap {
     // Scenario indexes
     await db.collection("scenarios").createIndex({ mineral_id: 1, created_at: -1 })
 
+    // State extraction analysis indexes
+    await db.collection("state_extraction_analysis").createIndex({ created_at: -1 })
+    await db.collection("state_extraction_analysis").createIndex({ "analysis_period.start_year": 1, "analysis_period.end_year": 1 })
+
+    // GST mineral data indexes
+    await db.collection("gst_mineral_data").createIndex({ state_code: 1, chapter: 1, tax_period: -1 })
+    await db.collection("gst_mineral_data").createIndex({ hsn_code: 1 })
+    await db.collection("gst_mineral_data").createIndex({ created_at: -1 })
+
+    // IBM production data indexes
+    await db.collection("ibm_production_data").createIndex({ mineral_id: 1, state: 1, year: -1 })
+    await db.collection("ibm_production_data").createIndex({ state: 1, district: 1 })
+    await db.collection("ibm_production_data").createIndex({ year: 1 })
+
+    // GSI geological data indexes
+    await db.collection("gsi_geological_data").createIndex({ mineral_id: 1, state: 1 })
+    await db.collection("gsi_geological_data").createIndex({ state: 1, resource_category: 1 })
+    await db.collection("gsi_geological_data").createIndex({ district: 1, block_name: 1 })
+
     // Anomaly report indexes
     await db.collection("anomaly_reports").createIndex({ mineral_id: 1, created_at: -1 })
 
@@ -68,7 +87,17 @@ export class DatabaseBootstrap {
     try {
       const db = await getDatabase()
       const collections = await db.listCollections().toArray()
-      const requiredCollections = ["minerals", "trade_data", "supply_risks", "forecasts", "scenarios"]
+      const requiredCollections = [
+        "minerals",
+        "trade_data",
+        "supply_risks",
+        "forecasts",
+        "scenarios",
+        "state_extraction_analysis",
+        "gst_mineral_data",
+        "ibm_production_data",
+        "gsi_geological_data",
+      ]
 
       const existingNames = collections.map((c: any) => c.name)
       return requiredCollections.every((col) => existingNames.includes(col))

@@ -17,6 +17,8 @@ import { Loader2, TrendingUp, Shield, BarChart3, Lightbulb } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import type { Mineral, SupplyRisk, Forecast, Scenario } from "@/lib/types/mineral"
 import { AdvancedAnalyticsTab } from "@/components/advanced-analytics-tab"
+import { EXIMAnalysisTab } from "@/components/exim-analysis-tab"
+import { TrendAnalysisTab } from "@/components/trend-analysis-tab"
 import { CascadeAnalyzer } from "@/components/cascade-analyzer"
 import { ReserveOptimizer } from "@/components/reserve-optimizer"
 import { ResilienceDashboard } from "@/components/resilience-dashboard"
@@ -224,13 +226,15 @@ export default function DashboardPage() {
             <AlertCenter />
 
             <Tabs defaultValue="overview" className="space-y-6">
-              <TabsList className="grid w-full grid-cols-7">
+              <TabsList className="grid w-full grid-cols-9">
                 <TabsTrigger value="overview">Overview</TabsTrigger>
                 <TabsTrigger value="risk">Risk Analysis</TabsTrigger>
                 <TabsTrigger value="forecast">Forecasting</TabsTrigger>
                 <TabsTrigger value="scenarios">Scenarios</TabsTrigger>
                 <TabsTrigger value="analytics">Analytics</TabsTrigger>
                 <TabsTrigger value="advanced">Advanced</TabsTrigger>
+                <TabsTrigger value="exim">EXIM</TabsTrigger>
+                <TabsTrigger value="trends">Trends</TabsTrigger>
                 <TabsTrigger value="ministry">Ministry</TabsTrigger>
               </TabsList>
 
@@ -507,6 +511,14 @@ export default function DashboardPage() {
 
               <TabsContent value="advanced" className="space-y-6">
                 <AdvancedAnalyticsTab mineralId={selectedMineral._id!} mineralName={selectedMineral.name} />
+              </TabsContent>
+
+              <TabsContent value="exim" className="space-y-6">
+                <EXIMAnalysisTab mineralId={selectedMineral._id!} mineralName={selectedMineral.name} />
+              </TabsContent>
+
+              <TabsContent value="trends" className="space-y-6">
+                <TrendAnalysisTab mineralId={selectedMineral._id!} mineralName={selectedMineral.name} />
               </TabsContent>
 
               <TabsContent value="ministry" className="space-y-6">
